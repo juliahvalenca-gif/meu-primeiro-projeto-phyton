@@ -1,0 +1,24 @@
+import json
+
+def salvar_dados(transacoes):
+    with open("dados.json", "w") as arquivo:
+        json.dump(transacoes, arquivo)
+
+def carregar_dados():
+    try:
+        with open("dados.json", "r") as arquivo:
+            return json.load(arquivo)
+    except FileNotFoundError:
+        return []
+
+# Exemplo de fluxo principal
+def menu():
+    transacoes = carregar_dados()
+    while True:
+        print("\n--- CONTROLE FINANCEIRO ---")
+        print("1. Adicionar Gasto/Ganho")
+        print("2. Ver Extrato")
+        print("3. Sair")
+        
+        opcao = input("Escolha: ")
+        # Aqui você desenvolve a lógica de cada opção...
