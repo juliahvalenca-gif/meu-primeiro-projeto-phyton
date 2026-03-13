@@ -24,13 +24,16 @@ def exibir_extrato(transacoes):
 
 def main():
     transacoes = carregar_dados()
+    
     while True:
         print("\n=== GERENCIADOR FINANCEIRO ADS ===")
         print("1. Adicionar Transação")
         print("2. Ver Extrato")
         print("3. Limpar Tudo")
         print("4. Sair")
+        
         opcao = input("Escolha uma opção: ")
+
         if opcao == "1":
             desc = input("Descrição: ")
             try:
@@ -40,14 +43,17 @@ def main():
                 print("Registrado com sucesso!")
             except ValueError:
                 print("Erro: Digite um valor numérico válido.")
+
         elif opcao == "2":
             exibir_extrato(transacoes)
+
         elif opcao == "3":
             confirmar = input("Tem certeza que deseja apagar tudo? (s/n): ")
             if confirmar.lower() == 's':
                 transacoes = []
                 salvar_dados(transacoes)
                 print("Dados apagados.")
+
         elif opcao == "4":
             print("Saindo... Até logo!")
             break
